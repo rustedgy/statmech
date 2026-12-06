@@ -452,15 +452,7 @@ W(N_1+N_2,U_1+U_2).
 }
 $$
 
-This says that, for the equilibrium allocation under consideration, the product of the two subsystem counts is identified with the count assigned to the combined system. Since both subsets use the same counting function, this condition becomes
-
-$$
-W(N_1,U_1)W(N_2,U_2)
-=
-W(N_1+N_2,U_1+U_2).
-$$
-
-It is important to distinguish this from the general composition rule above. The general exact count is a sum over all compatible allocations. The multiplicative condition is an **additional equilibrium composition postulate**; it does not follow merely from maximizing one term in that sum. If \(W(N,U)\) on the right is interpreted as the unrestricted exact count over all allocations, the equality can hold exactly only when the other terms in the sum vanish. In applications where one equilibrium allocation overwhelmingly dominates the sum, the condition may instead be understood as a dominant-term approximation. The interpretation being used must therefore be stated.
+This says that, for the equilibrium allocation under consideration, the product of the two subsystem counts is identified with the count assigned to the combined system. It is important to distinguish this from the general composition rule above. The general exact count is a sum over all compatible allocations. The multiplicative condition is an **additional equilibrium composition postulate**; it does not follow merely from maximizing one term in that sum. If \(W(N,U)\) on the right is interpreted as the unrestricted exact count over all allocations, the equality can hold exactly only when the other terms in the sum vanish. In applications where one equilibrium allocation overwhelmingly dominates the sum, the condition may instead be understood as a dominant-term approximation. The interpretation being used must therefore be stated.
 
 The multiplicative condition has a useful mathematical consequence. Taking logarithms gives
 
