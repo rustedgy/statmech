@@ -327,8 +327,8 @@ For positive fractions this quadratic form is strictly negative for every nonzer
 The exact probability statement concerns the entire macrostate, not just its most numerous distribution. Choose one of the $N$ labels. Since every admitted microstate is equally weighted and the labels are symmetric, the probability that this particle carries $U_j$ is
 
 $
-\boxed{
-\Pr(u_i=U_j\mid\mathcal M)
+\\boxed{
+\\Pr(u_i=U_j\\mid\\mathcal M)
 =
 \frac{\mathbb E[n_j\mid\mathcal M]}{N}.
 }
