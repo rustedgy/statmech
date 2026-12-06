@@ -565,7 +565,14 @@ Thus a departure of size $\lVert\boldsymbol h\rVert$ incurs a logarithmic multip
 
 The proof requires allowed integer occupation lists to approach the continuous maximizing fractions. For an exact total and arbitrary real allowed values, this need not hold automatically: integer equations can impose arithmetic restrictions, and a proposed total may have no solutions for some values of $N$. If no such feasible sequence exists, the continuous maximizer alone does not determine the exact discrete macrostate average. One must instead maximize over the actually admitted integer lists.
 
-For a fixed tolerance $\epsilon$ on the total, the allowed average differs from the target average by at most $\epsilon/N$. If the target averages remain in the interior, the corresponding multipliers remain bounded, and feasible lists approach the continuous maximizing fractions, this tolerance changes the logarithmic comparison by at most a term of order one. It therefore does not change the order-$N$ concentration argument. The separate discussion in Section 8 explains how the conclusion changes when the tolerance grows in proportion to $N$.
+For a fixed tolerance $\epsilon$ on the total, write $\mu=\sum_jp_jU_j$ for the average of an admitted list and $\overline U$ for the target average. The relative-entropy identity becomes
+
+$$
+H(\boldsymbol p)-H(\boldsymbol p^*)
+=-D(\boldsymbol p\Vert\boldsymbol p^*)-\lambda(\mu-\overline U).
+$$
+
+Since $|\mu-\overline U|\leq\epsilon/N$, the additional contribution to the logarithmic multiplicity is bounded in magnitude by $|\lambda|\epsilon$. If the target averages remain in the interior so that $\lambda$ stays bounded, this is of order one and does not change the order-$N$ concentration argument. Feasible integer lists must still approach the relevant continuous maximizing fractions. The separate discussion in Section 8 explains how the conclusion changes when the tolerance grows in proportion to $N$.
 
 The result is therefore a mathematical consequence of multinomial counting, Stirling's approximation, strict concavity, and the stated feasibility condition. It does not require any dynamical or physical assumption.
 
