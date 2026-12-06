@@ -1,4 +1,4 @@
-# Large-`N` Counting: Stirling's Approximation and the Most Numerous Distribution
+# Large-`N` Counting: Equal Microstate Weights, Stirling's Approximation, and the Most Numerous Distribution
 
 ## Purpose and connection with the finite counting framework
 
@@ -14,13 +14,88 @@ $$
 W(\boldsymbol n)=\frac{N!}{\prod_{j=1}^{M}n_j!}.
 $$
 
-For finite $N$, the exact problem is to maximize this expression over the allowed integer occupation lists. This chapter asks what can be said when $N$ is large.
+This chapter takes equal weighting of admitted microstates as its starting point. Rather than selecting the occupation list with the largest count at the outset, we first average over **all** microstates satisfying the specified total-value condition. We then group those microstates by occupation numbers and use Stirling's approximation to show why, for large $N$, the average is concentrated near the most numerous distribution.
 
-The main idea is to use Stirling's approximation for the factorials. The occupation numbers remain integers in the original counting problem, but when $N$ is large it is useful to describe them by fractions and maximize the leading approximation to their logarithmic count. This gives a simple expression for the most numerous distribution and lets us calculate the approximate fraction of particles at each allowed value, averages, and probabilities.
+The assumptions remain purely combinatorial: a fixed number of labelled particles, a finite set of allowed values, a specified total (or tolerance), and equal weight for every admitted assignment. No assumptions about dynamics, interactions, physical mechanisms, or thermodynamic behaviour are made.
 
-Only counting and probability are used here. No additional physical interpretation is required.
+## 1. Equal weighting of all microstates in a macrostate
 
-## 1. Probability assigned to a distribution
+Consider three labelled particles, $P=\{1,2,3\}$, with allowed values
+
+$$
+S_U=\{0,1,2,3\},
+$$
+
+and require the total to be exactly $3$:
+
+$$
+u_1+u_2+u_3=3.
+$$
+
+A microstate is an ordered triple $(u_1,u_2,u_3)$. The complete list of admitted microstates is
+
+$$
+\begin{aligned}
+&(0,1,2),\ (0,2,1),\
+&(1,0,2),\ (1,2,0),\
+&(2,0,1),\ (2,1,0),\\
+&(0,0,3),\ (0,3,0),\ (3,0,0),\\
+&(1,1,1).
+\end{aligned}
+$$
+
+There are ten microstates. The first six have occupation numbers $(n_0,n_1,n_2,n_3)=(1,1,1,0)$; the next three have $(2,0,0,1)$; the last has $(0,3,0,0)$.
+
+We assign equal probability to each of the ten microstates. Thus, each has probability $1/10$. To find the average number of particles carrying each value, count the total occurrences of that value across all ten microstates:
+
+| Value | Total occurrences across the ten microstates | Average occupation |
+|---|---:|---:|
+| $0$ | $12$ | $12/10$ |
+| $1$ | $9$ | $9/10$ |
+| $2$ | $6$ | $6/10$ |
+| $3$ | $3$ | $3/10$ |
+
+There are three particles in each microstate, so there are thirty particle-value occurrences in total. The probability that a particle chosen uniformly from the three labels and the ten equally weighted microstates carries a particular value is therefore
+
+$$
+\boxed{
+p_0=\frac{12}{30}=0.4,\quad
+p_1=\frac{9}{30}=0.3,\quad
+p_2=\frac{6}{30}=0.2,\quad
+p_3=\frac{3}{30}=0.1.
+}
+$$
+
+These probabilities add to one, and their average value is
+
+$$
+0p_0+1p_1+2p_2+3p_3=1,
+$$
+
+which is the prescribed total divided by the number of particles.
+
+This example also illustrates why all admitted microstates must be included. The microstate $(1,1,1)$ is allowed and contributes three occurrences of the value $1$. Omitting it would give an incorrect average.
+
+The distribution $(1,1,1,0)$ is the most numerous one in this example, because it contains six microstates. But its equal-occupation fractions $(1/3,1/3,1/3,0)$ are not the averages over the entire macrostate. The macrostate average includes the other distributions as well, each weighted by the number of microstates it contains.
+
+For a general macrostate $\mathcal M$, the average occupation number of value $U_j$ is
+
+$$
+\boxed{
+\mathbb E[n_j\mid\mathcal M]
+=
+\frac{\displaystyle\sum_{\boldsymbol n\ \mathrm{allowed}}
+W(\boldsymbol n)n_j}
+{\displaystyle\sum_{\boldsymbol n\ \mathrm{allowed}}
+W(\boldsymbol n)}.
+}
+$$
+
+The corresponding average fraction is $\mathbb E[n_j\mid\mathcal M]/N$. The sums are over all allowed integer occupation lists, and $W(\boldsymbol n)$ counts the microstates in each list.
+
+## 2. Grouping microstates into distributions
+
+### Probability assigned to a distribution
 
 We first make the probability convention explicit.
 
@@ -58,11 +133,11 @@ P(\boldsymbol n\mid\mathcal C)
 }
 $$
 
-The denominator is the total number of admitted assignments. It is the same for every allowed occupation list. Hence the most probable occupation list is exactly the list with the largest $W(\boldsymbol n)$.
+The denominator is the total number of admitted assignments. Thus the probability of an occupation list is proportional to its multiplicity. The list with the largest $W(\boldsymbol n)$ is the most probable *individual distribution*, but this does not mean that we should discard the other distributions when calculating an average over the macrostate.
 
-This also makes clear the distinction between a microstate and a distribution. Every admitted microstate has the same conditional probability, but a distribution containing more microstates has a larger probability because there are more assignments in it.
+Every admitted microstate has the same conditional probability. A distribution containing more microstates has a larger probability because more assignments belong to it. A macrostate average, however, includes every allowed distribution, weighted by its multiplicity.
 
-## 2. Fractions of particles and Stirling's approximation
+## 3. Fractions of particles and Stirling's approximation
 
 Define the fraction of particles carrying the value $U_j$ by
 
@@ -155,7 +230,7 @@ $$
 
 The exponential factor determines the leading large-$N$ comparison between distributions. The remaining factor gives a smaller correction.
 
-## 3. Finding the most numerous fractions
+## 4. Finding the most numerous fractions
 
 We maximize
 
@@ -243,7 +318,9 @@ $$
 
 For positive fractions this quadratic form is strictly negative for every nonzero change in the fractions. Thus $F$ is strictly concave. The constraints are linear, so any interior stationary point is the unique maximum among the allowed fractions. If the prescribed average is at an endpoint of the allowed range, the maximum instead lies on the boundary: all particles carry the smallest or the largest allowed value.
 
-## 4. The probability of a particle carrying a particular value
+## 5. Averaging over the macrostate and concentration near the maximum
+
+### Exact average probability for one particle label
 
 The result $p_j^*$ has a direct probability interpretation.
 
@@ -274,7 +351,7 @@ The probability is the same for every particle label. The particles are distingu
 
 It is important not to confuse this statement with the probability of one particular complete assignment. Every admitted complete assignment has probability $1/|\mathcal M(U_*,\epsilon)|$. The value $p_j^*$ is instead the approximate probability for the value carried by one selected particle, after all admitted assignments have been considered.
 
-## 5. Probability of an occupation list and concentration near the maximum
+### Why the macrostate average approaches the most numerous fractions
 
 For any allowed occupation list, the exact conditional probability is
 
@@ -662,21 +739,21 @@ Thus, the exponential form in Section 3 applies to an active average-value const
 
 ## 9. Summary
 
-1. The probability of an occupation list is proportional to its number of assignments, $W=N!/\prod_jn_j!$.
-2. When all admitted assignments are counted equally, the most probable occupation list is the one with the largest multinomial count.
-3. For large $N$, Stirling's approximation gives $\ln W\simeq-N\sum_jp_j\ln p_j$.
-4. Maximizing this expression at fixed particle number and fixed average value gives
+1. The starting assumption is that every microstate satisfying the specified total-value condition is assigned equal weight. No physical or dynamical assumptions are needed.
+2. The average occupation numbers are obtained by counting occurrences across **all** admitted microstates, or equivalently by weighting each allowed occupation list by its multinomial count.
+3. The probability of an occupation list is proportional to its number of microstates, $W=N!/\prod_jn_j!$. The most numerous distribution is the most probable individual occupation list, but finite-system averages include all allowed lists.
+4. For large $N$, Stirling's approximation gives $\ln W\simeq-N\sum_jp_j\ln p_j$.
+5. Maximizing this leading expression at fixed particle number and fixed average value gives
    $$
    p_j^*=\frac{e^{-\lambda U_j}}{\sum_ke^{-\lambda U_k}},
    $$
    where $\lambda$ is fixed by the required average.
-5. The fraction $p_j^*$ is approximately the probability that a randomly selected particle carries the value $U_j$; the expected occupation number is approximately $Np_j^*$.
-6. The normalizing sum $Q(\lambda)$ generates averages:
+6. The relative count of a fraction list away from the maximum is exponentially suppressed in $N$. Provided feasible integer lists approach the continuous maximum, the macrostate average fractions approach $p_j^*$.
+7. The normalizing sum $Q(\lambda)$ generates averages:
    $$
    \langle U\rangle=-\frac{d}{d\lambda}\ln Q,
    \qquad
    \sigma_U^2=\frac{d^2}{d\lambda^2}\ln Q.
    $$
-7. Occupation lists whose fractions differ appreciably from the maximizing fractions have exponentially smaller counts as $N$ grows.
 8. A fixed tolerance on the total becomes an exact average constraint to leading order. A tolerance proportional to $N$ instead leaves a finite interval of allowed averages and must be treated as a constrained inequality.
 9. The large-$N$ result is an approximation to the discrete finite problem. Integer occupation numbers and exact feasibility remain part of the underlying counting framework.
