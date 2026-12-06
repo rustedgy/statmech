@@ -326,19 +326,19 @@ For positive fractions this quadratic form is strictly negative for every nonzer
 
 The exact probability statement concerns the entire macrostate, not just its most numerous distribution. Choose one of the $N$ labels. Since every admitted microstate is equally weighted and the labels are symmetric, the probability that this particle carries $U_j$ is
 
-$
-\\boxed{
-\\Pr(u_i=U_j\\mid\\mathcal M)
+$$
+\boxed{
+\Pr(u_i=U_j\mid\mathcal M)
 =
 \frac{\mathbb E[n_j\mid\mathcal M]}{N}.
 }
-$
+$$
 
 This is an exact finite-$N$ relation for any particular label $i$. By the concentration result below, it approaches $p_j^*$ for large $N$ when feasible integer occupation lists approach the continuous maximum.
 
 The probability is the same for every particle label. The particles are distinguishable for counting assignments, but no label is preferred by the constraints.
 
-It is important not to confuse this statement with the probability of one particular complete assignment. Every admitted complete assignment has probability $1/|\mathcal M(U_*,\epsilon)|$. The value $p_j^*$ is instead the approximate probability for the value carried by one selected particle, after all admitted assignments have been considered.
+This is distinct from the probability of one particular complete assignment, which is $1/|\mathcal M(U_*,\epsilon)|$. The quantity $p_j^*$ approximates the average probability for the value carried by a selected particle when the large-$N$ concentration conditions hold.
 
 ### Why the macrostate average approaches the most numerous fractions
 
