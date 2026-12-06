@@ -174,7 +174,7 @@ For large positive integers $r$, Stirling's approximation is
 $$
 \ln(r!)
 =
-r\ln r-r+\frac12\ln(2\pi r)+O(r^{-1}).
+r\ln r-r+\frac{1}{2}\ln(2\pi r)+O(r^{-1}).
 $$
 
 At leading order, $\ln(r!)\simeq r\ln r-r$. Applying this to $N!$ and to each $(Np_j)!$ gives
@@ -545,7 +545,7 @@ $$
 H(\boldsymbol p^*+\boldsymbol h)
 =
 H(\boldsymbol p^*)
--rac12\sum_j\frac{h_j^2}{p_j^*}
+-\frac12\sum_j\frac{h_j^2}{p_j^*}
 +O(\lVert\boldsymbol h\rVert^3).
 $$
 
@@ -556,7 +556,7 @@ $$
 -
 \ln W(\boldsymbol p^*)
 \simeq
--rac{N}{2}\sum_j\frac{h_j^2}{p_j^*}.
+-\frac{N}{2}\sum_j\frac{h_j^2}{p_j^*}.
 $$
 
 Thus a departure of size $\lVert\boldsymbol h\rVert$ incurs a logarithmic multiplicity penalty of order $N\lVert\boldsymbol h\rVert^2$. The appreciable contributions come from deviations of order $N^{-1/2}$; deviations much larger than this are increasingly suppressed. This local quadratic description is the more detailed version of the fixed-distance concentration argument above. It presumes an interior maximum and non-degenerate constraint directions.
