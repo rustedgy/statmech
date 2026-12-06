@@ -465,93 +465,95 @@ $$
 p_j^*=\frac{1}{1000}.
 $$
 
-We now construct a different distribution. Define the centered, dimensionless values
+We now perturb every probability by the same relative amount in magnitude. Let $\epsilon$ be small and define
 
 $$
-z_j=\frac{j-499.5}{499.5},
-$$
-
-and let
-
-$$
-b_j=z_j^2-\frac{1}{1000}\sum_{k=0}^{999}z_k^2,
+p_j=p_j^*+h_j,
 \qquad
-a_j=\frac{b_j}{\max_{k}\lvert b_k\rvert}.
+h_j=\epsilon p_j^*s_j,
 $$
 
-The sequence $a_j$ is symmetric about the midpoint. By construction and symmetry,
+where $s_j=+1$ for $j=0,\ldots,249$ and $j=750,\ldots,999$, and $s_j=-1$ for $j=250,\ldots,749$. Thus exactly 500 probabilities increase by the fraction $\epsilon$ of their original value, and exactly 500 decrease by that fraction. In particular,
 
 $$
-\sum_{j}a_j=0,
-\qquad
-\sum_{j}U_j a_j=0,
-\qquad
-\max_{j}\lvert a_j\rvert=1.
+|h_j|=\epsilon p_j^*
 $$
 
-For $c=0.1$, set
+for every $j$.
+
+The two constraints are preserved. There are equal numbers of positive and negative signs, so $\sum_js_j=0$ and hence $\sum_jh_j=0$. Also, the sign pattern is symmetric about $j=499.5$, so
 
 $$
-p_j=p_j^*(1+ca_j).
+\sum_jU_jh_j
+=\frac{\epsilon}{1000}\sum_jj s_j
+=0.
 $$
 
-Every probability changes by at most ten per cent *relative to its original value*. In absolute terms,
+Consequently, the perturbed probabilities are normalized and have the same average value, $499.5$, as the maximizing distribution. They are all positive provided $0<\epsilon<1$.
 
-$$
-\lvert p_j-p_j^*\rvert
-\leq 0.1\times\frac{1}{1000}
-=10^{-4}.
-$$
-
-Nevertheless, the two constraints are preserved exactly:
-$$
-\sum_{j}p_j=1,
-\qquad
-\sum_{j}U_jp_j=499.5.
-$$
-
-All probabilities are positive because $1+ca_j\geq0.9$.
-
-Evaluating the relative entropy for this distribution gives
+For this choice, the relative entropy is particularly simple. Since half the signs are positive and half are negative,
 
 $$
 \begin{aligned}
 D(\boldsymbol p\Vert\boldsymbol p^*)
-&=\frac{1}{1000}\sum_{j=0}^{999}
-(1+0.1a_j)\ln(1+0.1a_j)\\
-&\approx 9.9711\times10^{-4}.
+&=\sum_{j=0}^{999}p_j\ln\frac{p_j}{p_j^*}\\
+&=\frac12\left[
+(1+\epsilon)\ln(1+\epsilon)
++(1-\epsilon)\ln(1-\epsilon)
+\right].
 \end{aligned}
 $$
 
-The quadratic approximation gives a very similar value:
+Expanding the logarithms for small $\epsilon$ gives
 
 $$
 D
-\approx\frac{0.1^2}{2}
-\left(\frac{1}{1000}\sum_{j}a_j^2\right)
-\approx1.0060\times10^{-3}.
+=\frac{\epsilon^2}{2}
++\frac{\epsilon^4}{12}
++\frac{\epsilon^6}{30}
++O(\epsilon^8)
+\simeq\frac{\epsilon^2}{2}.
 $$
 
-The small difference is due to the higher-order terms in the expansion.
+Now take
 
-For $N=10^6$, the leading logarithmic multiplicity difference is therefore
+$$
+\epsilon=\frac{1}{1,000,000}=10^{-6}.
+$$
+
+Then
+
+$$
+D\simeq5.00000000000083\times10^{-13}.
+$$
+
+The leading logarithmic multiplicity difference is
 
 $$
 \ln W(\boldsymbol p)-\ln W(\boldsymbol p^*)
-\simeq -ND
-\simeq -997.1.
+\simeq-ND.
 $$
 
-Equivalently, the leading estimate for the ratio of multiplicities is
+To make the ratio of multiplicities about $e^{-10}$, choose $N$ so that $ND\simeq10$:
+
+$$
+N\simeq\frac{10}{D}
+\simeq2.0\times10^{13}.
+$$
+
+For this value of $N$, the leading estimate is
 
 $$
 \frac{W(\boldsymbol p)}{W(\boldsymbol p^*)}
-\simeq e^{-997.1}.
+\simeq e^{-10}
+\simeq4.54\times10^{-5}.
 $$
 
-So a change of no more than $10^{-4}$ in any individual probability can correspond to an enormous multiplicity reduction when there are many probabilities and $N$ is sufficiently large.
+Thus the perturbed distribution has only about 0.0045 per cent of the multiplicity of the uniform distribution, even though **each probability differs from its maximizing value by only one part in a million**.
 
-This numerical comparison uses the continuous fractions in the leading Stirling expression. In the original finite counting problem, occupations must be integers. The comparison applies to feasible integer occupation lists that approximate these fractions while satisfying the exact constraints; the arithmetic feasibility condition discussed below remains necessary. Here $M$ is held fixed at $1000$ as $N$ grows. If $M$ also grows with $N$, the scaling of the sum in the quadratic expression must be examined rather than assumed to remain constant.
+The integer occupation numbers can be chosen exactly for this illustration. With $N=2\times10^{13}$, each unperturbed occupation is $Np_j^*=2\times10^{10}$. The perturbation changes each occupation by $\epsilon Np_j^*=20,000$: add 20,000 to the first and last 250 occupations, and subtract 20,000 from the middle 500. These are integers, all occupations remain positive, and the two constraints are satisfied exactly. In particular, the total value remains $N\times499.5$ because the changes are symmetric about the midpoint.
+
+The estimate compares the leading exponential parts of the two multinomial multiplicities, as obtained from Stirling's approximation. Here all occupations are very large, so the approximation is well within its intended regime. The example shows why a tiny relative change in each of a thousand probabilities can nevertheless produce a substantial multiplicity difference when $N$ is sufficiently large.
 
 #### 2. A fixed distance from the maximum gives a fixed positive penalty
 
