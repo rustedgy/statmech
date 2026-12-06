@@ -348,7 +348,7 @@ $$
 P(\boldsymbol n\mid\mathcal M)
 =
 \frac{W(\boldsymbol n)}
-{\displaystyle\sum_{\boldsymbol m\in\mathcal M}W(\boldsymbol m)}.
+{\displaystyle\sum_{\boldsymbol m\ \mathrm{allowed}}W(\boldsymbol m)}.
 $$
 
 For large $N$, Stirling's approximation shows that lists with fractions near $\boldsymbol p^*$ have much larger counts than lists whose fractions differ substantially from $\boldsymbol p^*$. We can make this comparison more explicit.
@@ -720,7 +720,7 @@ $$
 \overline U+\delta.
 $$
 
-The interval must first overlap the feasible average range from $U_{\min}=\min_jU_j$ to $U_{\max}=\max_jU_j$; otherwise the macrostate is empty. The large-$N$ maximization is then performed over all fractions whose average lies in the allowed part of this interval. If the unconstrained maximum, $p_j=1/M$, already has an average inside the interval, it is the maximum and $\lambda=0$. Otherwise the maximizing average lies at the boundary of the permitted interval nearest to the unconstrained average, and the formula from Section 4 applies with that boundary average. This follows because the maximum value of $-\sum_jp_j\ln p_j$ at a fixed average is a concave function of that average, with its largest value at the uniform fractions.
+The allowed interval must intersect the finite set of attainable averages for the specified $N$ and allowed values; otherwise the macrostate is empty. The interval must in particular overlap the full feasible range from $U_{\min}=\min_jU_j$ to $U_{\max}=\max_jU_j$, but that continuous-range overlap alone does not guarantee that an admitted microstate exists. The large-$N$ maximization is then performed over all fractions whose average lies in the allowed part of this interval. If the unconstrained maximum, $p_j=1/M$, already has an average inside the interval, it is the maximum and $\lambda=0$. Otherwise the maximizing average lies at the boundary of the permitted interval nearest to the unconstrained average, and the formula from Section 4 applies with that boundary average. This follows because the maximum value of $-\sum_jp_j\ln p_j$ at a fixed average is a concave function of that average, with its largest value at the uniform fractions.
 
 There is one endpoint qualification. If the selected boundary average is exactly $U_{\min}$ or $U_{\max}$, the maximizing fractions are concentrated entirely on the corresponding extreme value. This is the limiting case $\lambda\to+\infty$ or $\lambda\to-\infty$, respectively; there is no finite multiplier at either endpoint.
 
