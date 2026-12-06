@@ -174,7 +174,7 @@ For large positive integers $r$, Stirling's approximation is
 $$
 \ln(r!)
 =
-r\ln r-r+\frac12\ln(2\pi r)+O(r^{-1}).
+r\ln r-r+\frac{1}{2}\ln(2\pi r)+O(r^{-1}).
 $$
 
 At leading order, $\ln(r!)\simeq r\ln r-r$. Applying this to $N!$ and to each $(Np_j)!$ gives
