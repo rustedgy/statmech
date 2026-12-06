@@ -416,6 +416,63 @@ $$
 
 Equality requires $\boldsymbol p=\boldsymbol p^*$. Hence every different feasible fraction list has a smaller leading multiplicity.
 
+
+For example, take three allowed values $U_0=0$, $U_1=1$, and $U_2=2$, and choose $\lambda=\ln 2$. The maximizing fractions are
+
+$$
+\boldsymbol p^*=
+\left(\frac47,\frac27,\frac17\right),
+$$
+
+because they are proportional to $1,e^{-\lambda},e^{-2\lambda}$. Their average allowed value is
+
+$$
+\overline U
+=0\frac47+1\frac27+2\frac17
+=\frac47.
+$$
+
+Now consider the different fraction list
+
+$$
+\boldsymbol p=
+\left(\frac9{14},\frac2{14},\frac3{14}\right).
+$$
+
+It obeys the same two constraints:
+
+$$
+\sum_jp_j=1,
+\qquad
+\sum_jU_jp_j
+=0\frac9{14}+1\frac2{14}+2\frac3{14}
+=\frac47.
+$$
+
+The relative entropy is
+
+$$
+\begin{aligned}
+D(\boldsymbol p\Vert\boldsymbol p^*)
+&=\frac9{14}\ln\frac{9/14}{4/7}
++\frac2{14}\ln\frac{2/14}{2/7}
++\frac3{14}\ln\frac{3/14}{1/7}\\
+&=\frac9{14}\ln\frac98
++\frac2{14}\ln\frac12
++\frac3{14}\ln\frac32\\
+&\approx 0.0636.
+\end{aligned}
+$$
+
+Thus, for large $N$, the logarithmic multiplicity of this alternative fraction list is lower by approximately $0.0636N$:
+
+$$
+\ln W(\boldsymbol p)-\ln W(\boldsymbol p^*)
+\simeq -0.0636N.
+$$
+
+For instance, at $N=1000$ the leading estimate gives a multiplicity ratio of about $e^{-63.6}$. The example illustrates that a fraction list can satisfy exactly the same normalization and average-value constraints as the maximizing list, yet have a much smaller multiplicity. The difference is quantified by $D$.
+
 #### 2. A fixed distance from the maximum gives a fixed positive penalty
 
 Let distance be measured, for definiteness, by the Euclidean norm. Fix any $\delta>0$ and consider the feasible fraction lists satisfying
