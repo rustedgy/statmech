@@ -97,45 +97,47 @@ The corresponding average fraction is $\mathbb E[n_j\mid\mathcal M]/N$. The sums
 
 ### Probability assigned to a distribution
 
-We first make the probability convention explicit.
+Let $\mathcal M$ be the macrostate defined by the specified total-value condition. Every microstate in $\mathcal M$ is assigned the same probability. Since the number of microstates in the distribution with occupation list $\boldsymbol n$ is
 
-Suppose every complete assignment of values to the $N$ labelled particles is counted with equal probability before imposing a restriction on the total. There are $M^N$ such assignments, so each has probability $M^{-N}$.
+$$
+W(\boldsymbol n)=\frac{N!}{\prod_j n_j!},
+$$
 
-For a specified occupation list $\boldsymbol n$, there are $W(\boldsymbol n)$ assignments. Therefore its probability before imposing a total-value condition is
+and the distributions partition the macrostate into disjoint subsets, the total number of admitted microstates is
+
+$$
+|\mathcal M|=\sum_{\boldsymbol m\ \mathrm{allowed}}W(\boldsymbol m).
+$$
+
+It follows that the probability of an allowed occupation list is
 
 $$
 \boxed{
-P(\boldsymbol n)=\frac{W(\boldsymbol n)}{M^N}
-=\frac{N!}{M^N\prod_j n_j!}.
-}
-$$
-
-Now impose the condition that the total lies within the tolerance specified in the preceding chapter. Let $\mathcal C$ denote the set of allowed occupation lists:
-
-$$
-\mathcal C=
-\left\{
-\boldsymbol n:
-\sum_jn_j=N,\quad
-\left|\sum_jn_jU_j-U_*\right|\leq\epsilon
-\right\}.
-$$
-
-Once we restrict attention to assignments satisfying this condition, every admitted assignment is still counted equally. The conditional probability of an allowed occupation list is consequently
-
-$$
-\boxed{
-P(\boldsymbol n\mid\mathcal C)
+P(\boldsymbol n\mid\mathcal M)
 =
 \frac{W(\boldsymbol n)}
-{\displaystyle\sum_{\boldsymbol m\in\mathcal C}W(\boldsymbol m)},
-\qquad \boldsymbol n\in\mathcal C.
+{\displaystyle\sum_{\boldsymbol m\ \mathrm{allowed}}W(\boldsymbol m)},
+\qquad \boldsymbol n\ \mathrm{allowed}.
 }
 $$
 
-The denominator is the total number of admitted assignments. Thus the probability of an occupation list is proportional to its multiplicity. The list with the largest $W(\boldsymbol n)$ is the most probable *individual distribution*, but this does not mean that we should discard the other distributions when calculating an average over the macrostate.
+Thus the probability of a distribution is proportional to its multiplicity. The list with the largest $W(\boldsymbol n)$ is the most probable *individual distribution*. But this does not mean that we should discard the other distributions when calculating an average over the macrostate. Every admitted microstate has equal weight; distributions with more microstates simply contain a larger share of the macrostate.
 
-Every admitted microstate has the same conditional probability. A distribution containing more microstates has a larger probability because more assignments belong to it. A macrostate average, however, includes every allowed distribution, weighted by its multiplicity.
+In particular, the average occupation number is obtained by weighting each occupation list by its multiplicity:
+
+$$
+\mathbb E[n_j\mid\mathcal M]
+=
+\sum_{\boldsymbol n\ \mathrm{allowed}}
+P(\boldsymbol n\mid\mathcal M)n_j
+=
+\frac{\displaystyle\sum_{\boldsymbol n\ \mathrm{allowed}}
+W(\boldsymbol n)n_j}
+{\displaystyle\sum_{\boldsymbol n\ \mathrm{allowed}}
+W(\boldsymbol n)}.
+$$
+
+This is the general form of the direct microstate average calculated in the finite example in Section 1.
 
 ## 3. Fractions of particles and Stirling's approximation
 
@@ -322,30 +324,17 @@ For positive fractions this quadratic form is strictly negative for every nonzer
 
 ### Exact average probability for one particle label
 
-The result $p_j^*$ has a direct probability interpretation.
+The exact probability statement concerns the entire macrostate, not just its most numerous distribution. Choose one of the $N$ labels. Since every admitted microstate is equally weighted and the labels are symmetric, the probability that this particle carries $U_j$ is
 
-Choose one of the $N$ labelled particles at random from an assignment whose occupation list is close to the most numerous list. The fraction of particles carrying $U_j$ is $n_j/N$, which for a most numerous large-$N$ distribution is approximately $p_j^*$. Thus
-
-$$
+$
 \boxed{
-\Pr(\text{a randomly selected particle carries }U_j)
-\simeq p_j^*.
-}
-$$
-
-There is also an exact finite-$N$ statement when probabilities are taken over all admitted assignments. Let $\mathbb E[n_j\mid\mathcal C]$ be the average occupation number over that set of assignments. Because the particle labels are treated symmetrically,
-
-$$
-\Pr(u_i=U_j\mid\mathcal C)
+\Pr(u_i=U_j\mid\mathcal M)
 =
-\frac{\mathbb E[n_j\mid\mathcal C]}{N}
-$$
+\frac{\mathbb E[n_j\mid\mathcal M]}{N}.
+}
+$
 
-for any particular label $i$. When the allowed occupation lists are sharply concentrated around the large-$N$ maximizing fractions, this becomes
-
-$$
-\Pr(u_i=U_j\mid\mathcal C)\simeq p_j^*.
-$$
+This is an exact finite-$N$ relation for any particular label $i$. By the concentration result below, it approaches $p_j^*$ for large $N$ when feasible integer occupation lists approach the continuous maximum.
 
 The probability is the same for every particle label. The particles are distinguishable for counting assignments, but no label is preferred by the constraints.
 
@@ -411,7 +400,7 @@ $$
 
 The quantity $D$ is non-negative and is zero only when the two fraction lists are identical. One way to establish non-negativity is to use $\ln x\leq x-1$ for positive $x$. Therefore, any fixed departure from the maximizing fractions reduces the count by an exponential factor as $N$ grows.
 
-The number of possible occupation lists grows only as a power of $N$ when $M$ is fixed: it is at most $(N+1)^M$. This is much slower than an exponential in $N$. Consequently, when feasible integer occupation lists exist whose fractions approach $\boldsymbol p^*$ as $N$ grows, the conditional probability is concentrated in a narrow region around the maximizing fractions. In that case the fractions $p_j^*$ describe the occupation of a typical assignment selected from the admitted set, not merely a formal maximum.
+The number of possible occupation lists grows only as a power of $N$ when $M$ is fixed: it is at most $(N+1)^M$. This is much slower than an exponential in $N$. Consequently, provided feasible integer occupation lists approach $\boldsymbol p^*$ as $N$ grows, the total probability of lists outside any fixed neighbourhood of $\boldsymbol p^*$ tends to zero. Since each fraction lies between zero and one, this concentration implies that the macrostate average fraction $\mathbb E[n_j/N\mid\mathcal M]$ approaches $p_j^*$. Thus the most numerous distribution becomes representative of the macrostate average; it was not assumed to be the only allowed distribution.
 
 This feasibility qualification matters. The continuous fractions $p_j^*$ need not be approached by integer lists satisfying an exact total for every choice of real allowed values. Nor does a fixed total tolerance guarantee this automatically: arithmetic restrictions can leave only a restricted set of occupation lists, or even make the admitted set empty. The large-$N$ formula describes the exact discrete problem when the allowed integer lists sufficiently sample the continuous constraint surface. If they do not, the discrete maximization from the preceding chapter remains decisive.
 
@@ -731,11 +720,11 @@ $$
 \overline U+\delta.
 $$
 
-The interval must first overlap the feasible average range from $U_{\min}=\min_jU_j$ to $U_{\max}=\max_jU_j$; otherwise the macrostate is empty. The large-$N$ maximization is then performed over all fractions whose average lies in the allowed part of this interval. If the unconstrained maximum, $p_j=1/M$, already has an average inside the interval, it is the maximum and $\lambda=0$. Otherwise the maximizing average lies at the boundary of the permitted interval nearest to the unconstrained average, and the formula from Section 3 applies with that boundary average. This follows because the maximum value of $-\sum_jp_j\ln p_j$ at a fixed average is a concave function of that average, with its largest value at the uniform fractions.
+The interval must first overlap the feasible average range from $U_{\min}=\min_jU_j$ to $U_{\max}=\max_jU_j$; otherwise the macrostate is empty. The large-$N$ maximization is then performed over all fractions whose average lies in the allowed part of this interval. If the unconstrained maximum, $p_j=1/M$, already has an average inside the interval, it is the maximum and $\lambda=0$. Otherwise the maximizing average lies at the boundary of the permitted interval nearest to the unconstrained average, and the formula from Section 4 applies with that boundary average. This follows because the maximum value of $-\sum_jp_j\ln p_j$ at a fixed average is a concave function of that average, with its largest value at the uniform fractions.
 
 There is one endpoint qualification. If the selected boundary average is exactly $U_{\min}$ or $U_{\max}$, the maximizing fractions are concentrated entirely on the corresponding extreme value. This is the limiting case $\lambda\to+\infty$ or $\lambda\to-\infty$, respectively; there is no finite multiplier at either endpoint.
 
-Thus, the exponential form in Section 3 applies to an active average-value constraint. The scale of the tolerance determines whether that constraint is active and, if so, which average value must be used.
+Thus, the exponential form in Section 4 applies to an active average-value constraint. The scale of the tolerance determines whether that constraint is active and, if so, which average value must be used.
 
 ## 9. Summary
 
