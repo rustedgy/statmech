@@ -476,7 +476,7 @@ W(N,U)=\exp(aN+bU).
 }
 $$
 
-For the exact multiplicative equation as written, there is no independent prefactor: a form \(k\exp(aN+bU)\) satisfies it only with \(k=1\). A non-unit prefactor would correspond to a differently normalized composition rule. The exponential form is therefore a consequence of the additional multiplicative postulate and its regularity assumptions, not of the general convolution rule by itself.
+The exponential form is therefore a consequence of the additional multiplicative postulate and its regularity assumptions, not of the general convolution rule by itself.
 
 ## 10. Summary of the results
 
