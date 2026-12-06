@@ -345,10 +345,10 @@ This is distinct from the probability of one particular complete assignment, whi
 For any allowed occupation list, the exact conditional probability is
 
 $$
-P(\boldsymbol n\mid\mathcal C)
+P(\boldsymbol n\mid\mathcal M)
 =
 \frac{W(\boldsymbol n)}
-{\displaystyle\sum_{\boldsymbol m\in\mathcal C}W(\boldsymbol m)}.
+{\displaystyle\sum_{\boldsymbol m\in\mathcal M}W(\boldsymbol m)}.
 $$
 
 For large $N$, Stirling's approximation shows that lists with fractions near $\boldsymbol p^*$ have much larger counts than lists whose fractions differ substantially from $\boldsymbol p^*$. We can make this comparison more explicit.
