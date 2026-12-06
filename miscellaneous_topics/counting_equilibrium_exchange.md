@@ -510,6 +510,7 @@ For the exact multiplicative equation as written, there is no independent prefac
    $$
 8. If two systems initially have equal counting slopes and their logarithmic counts are concave, their initial allocation is already a maximum-count allocation. Equality of slopes without a stability condition establishes only stationarity.
 9. Counting identifies the preferred allocation and the direction in which the number of combined assignments increases. It does not determine exchange rates or the detailed time evolution.
+10. A system can be viewed as a set of particles, with its boundary specified by membership. For a fixed partition into two subsets with identical counting rules, the combined count is a sum over compatible allocations. An exponential counting function follows only after adding the stated multiplicative equilibrium composition postulate and its regularity assumptions.
 
 ## Questions
 
