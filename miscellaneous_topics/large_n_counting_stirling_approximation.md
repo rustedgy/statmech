@@ -425,16 +425,17 @@ p_j=p_j^*+h_j.
 $$
 The changes must obey
 $$
-\sum_jh_j=0,
+\sum_{j} h_j=0,
 \qquad
-\sum_jU_jh_j=0.
+\sum_{j} U_j h_j=0.
 $$
 For sufficiently small changes, all probabilities remain non-negative. The relative entropy then has the quadratic form
 $$
 D(\boldsymbol p\Vert\boldsymbol p^*)
 =
-\frac12\sum_j\frac{h_j^2}{p_j^*}
-+O\!\left(\sum_j\frac{|h_j|^3}{(p_j^*)^2}\right).
+\frac{1}{2}\sum_{j}\frac{h_j^2}{p_j^*}
++
+O\!\left(\sum_{j}\frac{\lvert h_j\rvert^3}{(p_j^*)^2}\right).
 $$
 Thus the penalty is controlled by the *sum* of the weighted squared changes, not by the change in any one probability. If this sum remains positive, however small the individual changes are, multiplying $D$ by a sufficiently large $N$ gives a large reduction in multiplicity.
 
@@ -450,7 +451,7 @@ $$
 $$
 The maximizing distribution is uniform:
 $$
-p_j^*=\frac1{1000}.
+p_j^*=\frac{1}{1000}.
 $$
 We now construct a different distribution. Define the centered, dimensionless values
 $$
@@ -458,17 +459,17 @@ z_j=\frac{j-499.5}{499.5},
 $$
 and let
 $$
-b_j=z_j^2-\frac1{1000}\sum_{k=0}^{999}z_k^2,
+b_j=z_j^2-\frac{1}{1000}\sum_{k=0}^{999}z_k^2,
 \qquad
-a_j=\frac{b_j}{\max_k|b_k|}.
+a_j=\frac{b_j}{\max_{k}\lvert b_k\rvert}.
 $$
 The sequence $a_j$ is symmetric about the midpoint. By construction and symmetry,
 $$
-\sum_ja_j=0,
+\sum_{j}a_j=0,
 \qquad
-\sum_jU_ja_j=0,
+\sum_{j}U_j a_j=0,
 \qquad
-\max_j|a_j|=1.
+\max_{j}\lvert a_j\rvert=1.
 $$
 For $c=0.1$, set
 $$
@@ -476,13 +477,15 @@ p_j=p_j^*(1+ca_j).
 $$
 Every probability changes by at most ten per cent *relative to its original value*. In absolute terms,
 $$
-|p_j-p_j^*|\leq 0.1\times\frac1{1000}=10^{-4}.
+\lvert p_j-p_j^*\rvert
+\leq 0.1\times\frac{1}{1000}
+=10^{-4}.
 $$
 Nevertheless, the two constraints are preserved exactly:
 $$
-\sum_jp_j=1,
+\sum_{j}p_j=1,
 \qquad
-\sum_jU_jp_j=499.5.
+\sum_{j}U_jp_j=499.5.
 $$
 All probabilities are positive because $1+ca_j\geq0.9$.
 
@@ -490,15 +493,16 @@ Evaluating the relative entropy for this distribution gives
 $$
 \begin{aligned}
 D(\boldsymbol p\Vert\boldsymbol p^*)
-&=\frac1{1000}\sum_{j=0}^{999}
+&=\frac{1}{1000}\sum_{j=0}^{999}
 (1+0.1a_j)\ln(1+0.1a_j)\\
 &\approx 9.9711\times10^{-4}.
 \end{aligned}
 $$
 The quadratic approximation gives a very similar value:
 $$
-D\approx\frac{0.1^2}{2}
-\left(\frac1{1000}\sum_ja_j^2\right)
+D
+\approx\frac{0.1^2}{2}
+\left(\frac{1}{1000}\sum_{j}a_j^2\right)
 \approx1.0060\times10^{-3}.
 $$
 The small difference is due to the higher-order terms in the expansion.
