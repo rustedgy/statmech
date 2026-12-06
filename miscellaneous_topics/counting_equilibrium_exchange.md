@@ -2,6 +2,8 @@
 
 ## Purpose and scope
 
+At the most basic level, a **system is a set of particles**. Its **boundary** is simply the choice of which particles belong to that set. The boundary need not be a physical wall: it can be specified by selecting a subset of the particles. This set-based viewpoint will also let us consider, later in the chapter, arbitrary partitions of one collection into smaller subsets.
+
 The preceding chapters considered one finite collection of labelled particles, first with an exact discrete counting description and then with a large-\(N\) approximation. We now consider two or more such systems that can exchange the attribute \(U\), while the total value of \(U\) remains fixed.
 
 The question is whether counting alone can identify a preferred allocation of the total between the systems. It can. The number of combined assignments is the product of the numbers of assignments available to the separate systems. The preferred allocation is the one for which this product is largest.
@@ -409,7 +411,74 @@ Thus the initial allocation is a minimum, not a maximum. This simple example ill
 
 For a finite discrete system, the corresponding statement is that no allowed transfer increases the product \(W_1W_2\). Equality of a pair of finite slopes for one step alone is not enough to establish this for every possible transfer.
 
-## 9. Summary of the results
+## 9. Arbitrary partitions and an equilibrium composition assumption
+
+The set-based definition of a system allows us to consider a single collection of \(N\) labelled particles and divide it into two arbitrary, mutually exclusive and exhaustive subsets. Let the sizes of the subsets be \(N_1\) and \(N_2\), so that
+
+$$
+N_1+N_2=N.
+$$
+
+The partition is fixed for the counting argument: every particle belongs to exactly one of the two subsets. The subsets need not be separated by a physical boundary.
+
+A natural simplifying assumption is that the counting rules are identical for the two subsets. We therefore describe both of them using the same counting function \(W(N,U)\). For a specified allocation \(U_1,U_2\), with \(U_1+U_2=U\), the number of combined assignments is
+
+$$
+W(N_1,U_1)W(N_2,U_2).
+$$
+
+But the total \(U\) of the combined set does not specify how that total is divided between the subsets. We must therefore sum over all attainable allocations:
+
+$$
+\boxed{
+W_{\mathrm{combined}}(N,U)
+=
+\sum_{U_1}
+W(N_1,U_1)W(N_2,U-U_1).
+}
+$$
+
+The sum is over those values of \(U_1\) for which both subsystem totals are attainable. This is the general composition rule for the exact count of the combined set. It is the discrete convolution of the two subsystem counting functions. No extra factor for choosing the subsets is included, because the partition of the labelled particles has already been specified. If the partition itself were also to be counted as variable, that would be a different counting question.
+
+### An additional multiplicative condition at equilibrium
+
+Now suppose that the two subsets can exchange \(U\) and are in counting equilibrium with each other, in the sense developed in the preceding sections. At an equilibrium allocation, it is natural to consider the stronger composition condition
+
+$$
+\boxed{
+W(N_1,U_1)W(N_2,U_2)
+=
+W(N_1+N_2,U_1+U_2).
+}
+$$
+
+This says that, for the equilibrium allocation under consideration, the product of the two subsystem counts is identified with the count assigned to the combined system. It is important to distinguish this from the general composition rule above. The general exact count is a sum over all compatible allocations, whereas equilibrium selects an allocation that maximizes one term in that sum. **The maximization does not turn the sum into that maximum term and does not imply the multiplicative condition.** The multiplicative condition is therefore an **additional equilibrium composition postulate**, not a consequence of the equilibrium maximization argument. If \(W(N,U)\) on the right is interpreted as the unrestricted exact count over all allocations, the equality can hold exactly only when the other terms in the sum vanish. In applications where one equilibrium allocation overwhelmingly dominates the sum, the condition may instead be understood as a dominant-term approximation. The interpretation being used must therefore be stated.
+
+The multiplicative condition has a useful mathematical consequence. Taking logarithms gives
+
+$$
+\ln W(N_1+N_2,U_1+U_2)
+=
+\ln W(N_1,U_1)+\ln W(N_2,U_2).
+$$
+
+To obtain the following conclusion, the condition must hold not merely for the particular equilibrium allocations that happen to occur, but for **every pair of arguments** \((N_1,U_1)\) and \((N_2,U_2)\) in the relevant domain, with their sum also in that domain. The domain must support independent additive variation of \(N\) and \(U\) (for example, integer \(N\) and \(U\) on a fixed additive lattice). For a continuous domain, assume the usual regularity, such as continuity, that excludes irregular solutions of the additive functional equation. Under these conditions, \(\ln W\) is linear in \(N\) and \(U\):
+
+$$
+\ln W(N,U)=aN+bU.
+$$
+
+Consequently,
+
+$$
+\boxed{
+W(N,U)=\exp(aN+bU).
+}
+$$
+
+For the exact multiplicative equation as written, there is no independent prefactor: a form \(k\exp(aN+bU)\) satisfies it only with \(k=1\). A non-unit prefactor would correspond to a differently normalized composition rule. The exponential form is therefore a consequence of the additional multiplicative postulate and its regularity assumptions, not of the general convolution rule by itself.
+
+## 10. Summary of the results
 
 1. For two independent systems at specified totals, the number of combined assignments is the product:
    $$
@@ -434,6 +503,7 @@ For a finite discrete system, the corresponding statement is that no allowed tra
    $$
 8. If two systems initially have equal counting slopes and their logarithmic counts are concave, their initial allocation is already a maximum-count allocation. Equality of slopes without a stability condition establishes only stationarity.
 9. Counting identifies the preferred allocation and the direction in which the number of combined assignments increases. It does not determine exchange rates or the detailed time evolution.
+10. A system can be viewed as a set of particles, with its boundary specified by membership. For a fixed partition into two subsets with identical counting rules, the combined count is a sum over compatible allocations. An exponential counting function follows only after adding the stated multiplicative equilibrium composition postulate and its regularity assumptions.
 
 ## Questions
 
