@@ -420,16 +420,21 @@ Equality requires $\boldsymbol p=\boldsymbol p^*$. Hence every different feasibl
 The local expansion above suggests a useful way to construct alternatives to the maximizing distribution. Instead of changing just a few probabilities, we can make a small change to each of a large number of probabilities while preserving both constraints.
 
 Write
+
 $$
 p_j=p_j^*+h_j.
 $$
+
 The changes must obey
+
 $$
 \sum_{j} h_j=0,
 \qquad
 \sum_{j} U_j h_j=0.
 $$
+
 For sufficiently small changes, all probabilities remain non-negative. The relative entropy then has the quadratic form
+
 $$
 D(\boldsymbol p\Vert\boldsymbol p^*)
 =
@@ -437,33 +442,45 @@ D(\boldsymbol p\Vert\boldsymbol p^*)
 +
 O\!\left(\sum_{j}\frac{\lvert h_j\rvert^3}{(p_j^*)^2}\right).
 $$
+
 Thus the penalty is controlled by the *sum* of the weighted squared changes, not by the change in any one probability. If this sum remains positive, however small the individual changes are, multiplying $D$ by a sufficiently large $N$ gives a large reduction in multiplicity.
 
 ### Numerical illustration with one thousand probabilities
 
 Take $M=1000$ allowed values
+
 $$
 U_j=j,\qquad j=0,1,\ldots,999.
 $$
+
 Choose the target average to be the midpoint,
+
 $$
 \overline U=499.5.
 $$
+
 The maximizing distribution is uniform:
+
 $$
 p_j^*=\frac{1}{1000}.
 $$
+
 We now construct a different distribution. Define the centered, dimensionless values
+
 $$
 z_j=\frac{j-499.5}{499.5},
 $$
+
 and let
+
 $$
 b_j=z_j^2-\frac{1}{1000}\sum_{k=0}^{999}z_k^2,
 \qquad
 a_j=\frac{b_j}{\max_{k}\lvert b_k\rvert}.
 $$
+
 The sequence $a_j$ is symmetric about the midpoint. By construction and symmetry,
+
 $$
 \sum_{j}a_j=0,
 \qquad
@@ -471,25 +488,32 @@ $$
 \qquad
 \max_{j}\lvert a_j\rvert=1.
 $$
+
 For $c=0.1$, set
+
 $$
 p_j=p_j^*(1+ca_j).
 $$
+
 Every probability changes by at most ten per cent *relative to its original value*. In absolute terms,
+
 $$
 \lvert p_j-p_j^*\rvert
 \leq 0.1\times\frac{1}{1000}
 =10^{-4}.
 $$
+
 Nevertheless, the two constraints are preserved exactly:
 $$
 \sum_{j}p_j=1,
 \qquad
 \sum_{j}U_jp_j=499.5.
 $$
+
 All probabilities are positive because $1+ca_j\geq0.9$.
 
 Evaluating the relative entropy for this distribution gives
+
 $$
 \begin{aligned}
 D(\boldsymbol p\Vert\boldsymbol p^*)
@@ -498,26 +522,33 @@ D(\boldsymbol p\Vert\boldsymbol p^*)
 &\approx 9.9711\times10^{-4}.
 \end{aligned}
 $$
+
 The quadratic approximation gives a very similar value:
+
 $$
 D
 \approx\frac{0.1^2}{2}
 \left(\frac{1}{1000}\sum_{j}a_j^2\right)
 \approx1.0060\times10^{-3}.
 $$
+
 The small difference is due to the higher-order terms in the expansion.
 
 For $N=10^6$, the leading logarithmic multiplicity difference is therefore
+
 $$
 \ln W(\boldsymbol p)-\ln W(\boldsymbol p^*)
 \simeq -ND
 \simeq -997.1.
 $$
+
 Equivalently, the leading estimate for the ratio of multiplicities is
+
 $$
 \frac{W(\boldsymbol p)}{W(\boldsymbol p^*)}
 \simeq e^{-997.1}.
 $$
+
 So a change of no more than $10^{-4}$ in any individual probability can correspond to an enormous multiplicity reduction when there are many probabilities and $N$ is sufficiently large.
 
 This numerical comparison uses the continuous fractions in the leading Stirling expression. In the original finite counting problem, occupations must be integers. The comparison applies to feasible integer occupation lists that approximate these fractions while satisfying the exact constraints; the arithmetic feasibility condition discussed below remains necessary. Here $M$ is held fixed at $1000$ as $N$ grows. If $M$ also grows with $N$, the scaling of the sum in the quadratic expression must be examined rather than assumed to remain constant.
