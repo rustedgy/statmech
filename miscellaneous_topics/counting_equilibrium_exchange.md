@@ -2,9 +2,9 @@
 
 ## Purpose and scope
 
-The preceding chapters considered one finite collection of labelled particles, first with an exact discrete counting description and then with a large-\(N\) approximation. We now consider two or more such systems that can exchange the attribute \(U\), while the total value of \(U\) remains fixed.
-
 At the most basic level, a **system is a set of particles**. Its **boundary** is simply the choice of which particles belong to that set. The boundary need not be a physical wall: it can be specified by selecting a subset of the particles. This set-based viewpoint will also let us consider, later in the chapter, arbitrary partitions of one collection into smaller subsets.
+
+The preceding chapters considered one finite collection of labelled particles, first with an exact discrete counting description and then with a large-\(N\) approximation. We now consider two or more such systems that can exchange the attribute \(U\), while the total value of \(U\) remains fixed.
 
 The question is whether counting alone can identify a preferred allocation of the total between the systems. It can. The number of combined assignments is the product of the numbers of assignments available to the separate systems. The preferred allocation is the one for which this product is largest.
 
@@ -452,7 +452,7 @@ W(N_1+N_2,U_1+U_2).
 }
 $$
 
-This says that, for the equilibrium allocation under consideration, the product of the two subsystem counts is identified with the count assigned to the combined system. It is important to distinguish this from the general composition rule above. The general exact count is a sum over all compatible allocations. The multiplicative condition is an **additional equilibrium composition postulate**; it does not follow merely from maximizing one term in that sum. If \(W(N,U)\) on the right is interpreted as the unrestricted exact count over all allocations, the equality can hold exactly only when the other terms in the sum vanish. In applications where one equilibrium allocation overwhelmingly dominates the sum, the condition may instead be understood as a dominant-term approximation. The interpretation being used must therefore be stated.
+This says that, for the equilibrium allocation under consideration, the product of the two subsystem counts is identified with the count assigned to the combined system. It is important to distinguish this from the general composition rule above. The general exact count is a sum over all compatible allocations, whereas equilibrium selects an allocation that maximizes one term in that sum. **The maximization does not turn the sum into that maximum term and does not imply the multiplicative condition.** The multiplicative condition is therefore an **additional equilibrium composition postulate**, not a consequence of the equilibrium maximization argument. If \(W(N,U)\) on the right is interpreted as the unrestricted exact count over all allocations, the equality can hold exactly only when the other terms in the sum vanish. In applications where one equilibrium allocation overwhelmingly dominates the sum, the condition may instead be understood as a dominant-term approximation. The interpretation being used must therefore be stated.
 
 The multiplicative condition has a useful mathematical consequence. Taking logarithms gives
 
@@ -462,7 +462,7 @@ $$
 \ln W(N_1,U_1)+\ln W(N_2,U_2).
 $$
 
-If this condition is required for all allowed equilibrium pairs in a domain closed under addition, and the counting function has the usual smoothness or regularity needed to exclude irregular solutions of the additive functional equation, then \(\ln W\) must be linear in \(N\) and \(U\):
+To obtain the following conclusion, the condition must hold not merely for the particular equilibrium allocations that happen to occur, but for **every pair of arguments** \((N_1,U_1)\) and \((N_2,U_2)\) in the relevant domain, with their sum also in that domain. The domain must support independent additive variation of \(N\) and \(U\) (for example, integer \(N\) and \(U\) on a fixed additive lattice). For a continuous domain, assume the usual regularity, such as continuity, that excludes irregular solutions of the additive functional equation. Under these conditions, \(\ln W\) is linear in \(N\) and \(U\):
 
 $$
 \ln W(N,U)=aN+bU.
