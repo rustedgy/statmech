@@ -342,78 +342,239 @@ This is distinct from the probability of one particular complete assignment, whi
 
 ### Why the macrostate average approaches the most numerous fractions
 
-For any allowed occupation list, the exact conditional probability is
+The statement that the average fractions approach the most numerous fractions is a consequence of a concentration argument. We now give the argument in detail. It has two ingredients: the multiplicity of a distribution decreases exponentially with its distance from the maximizing fractions, while the number of different occupation lists grows only polynomially with $N$.
+
+We first treat an exact average-value constraint. Assume that the allowed values $U_j$ and their number $M$ are fixed as $N$ grows, and that the prescribed average is an interior feasible value. In particular, assume that the maximizing fractions $p_j^*$ found in Section 4 are all positive. We also need a feasibility condition: for each sufficiently large $N$, there must be at least one allowed integer occupation list whose fractions approach $\boldsymbol p^*$ as $N$ grows. This condition is not automatic for arbitrary real values $U_j$ and an exact integer total; its role will be made explicit below.
+
+#### 1. The exact exponential penalty for a different fraction list
+
+For any normalized fraction list $\boldsymbol p$, define
 
 $$
-P(\boldsymbol n\mid\mathcal M)
-=
-\frac{W(\boldsymbol n)}
-{\displaystyle\sum_{\boldsymbol m\ \mathrm{allowed}}W(\boldsymbol m)}.
+H(\boldsymbol p)=-\sum_jp_j\ln p_j,
 $$
 
-For large $N$, Stirling's approximation shows that lists with fractions near $\boldsymbol p^*$ have much larger counts than lists whose fractions differ substantially from $\boldsymbol p^*$. We can make this comparison more explicit.
+with $0\ln0=0$. Stirling's approximation gives, when the occupied counts are large,
 
-For the moment impose the average-value constraint exactly. Define
+$$
+\ln W(\boldsymbol p)=NH(\boldsymbol p)+O(\ln N).
+$$
+
+The maximizing fractions satisfy
+
+$$
+\ln p_j^*=-\lambda U_j-\ln Q(\lambda).
+$$
+
+Consider another fraction list $\boldsymbol p$ satisfying the same normalization and the same average-value constraint as $\boldsymbol p^*$. Define
 
 $$
 D(\boldsymbol p\Vert\boldsymbol p^*)
-=
-\sum_jp_j\ln\left(\frac{p_j}{p_j^*}\right),
+=\sum_jp_j\ln\frac{p_j}{p_j^*}.
 $$
 
-with terms having $p_j=0$ understood to be zero. Since
+Using the two constraints,
 
 $$
-\ln p_j^*=-\lambda U_j-\ln Q(\lambda),
-$$
-
-any other allowed fraction list with the same normalization and average obeys
-
-$$
+\begin{aligned}
 \sum_jp_j\ln p_j^*
-=
--\lambda\overline U-\ln Q(\lambda)
-=
-\sum_jp_j^*\ln p_j^*.
+&=-\lambda\sum_jp_jU_j-\ln Q(\lambda)\sum_jp_j\\
+&=-\lambda\overline U-\ln Q(\lambda)\\
+&=\sum_jp_j^*\ln p_j^*.
+\end{aligned}
 $$
 
-It follows that
+Consequently,
 
 $$
-\sum_jp_j\ln p_j
--
-\sum_jp_j^*\ln p_j^*
-=
-D(\boldsymbol p\Vert\boldsymbol p^*).
+\begin{aligned}
+H(\boldsymbol p)-H(\boldsymbol p^*)
+&=-\sum_jp_j\ln p_j+\sum_jp_j^*\ln p_j^*\\
+&=-\sum_jp_j\ln\frac{p_j}{p_j^*}\\
+&=-D(\boldsymbol p\Vert\boldsymbol p^*).
+\end{aligned}
 $$
 
-Comparing the leading logarithmic count at $\boldsymbol p$ with its value at the continuous maximum $\boldsymbol p^*$ gives
+Thus the leading logarithmic multiplicity difference is
 
 $$
 \boxed{
--N\sum_jp_j\ln p_j
-+N\sum_jp_j^*\ln p_j^*
-=
--ND(\boldsymbol p\Vert\boldsymbol p^*).
+\ln W(\boldsymbol p)-\ln W(\boldsymbol p^*)
+\simeq -N D(\boldsymbol p\Vert\boldsymbol p^*).
 }
 $$
 
-The quantity $D$ is non-negative and is zero only when the two fraction lists are identical. One way to establish non-negativity is to use $\ln x\leq x-1$ for positive $x$. Therefore, any fixed departure from the maximizing fractions reduces the count by an exponential factor as $N$ grows.
-
-The number of possible occupation lists grows only as a power of $N$ when $M$ is fixed: it is at most $(N+1)^M$. This is much slower than an exponential in $N$. Consequently, provided feasible integer occupation lists approach $\boldsymbol p^*$ as $N$ grows, the total probability of lists outside any fixed neighbourhood of $\boldsymbol p^*$ tends to zero. Since each fraction lies between zero and one, this concentration implies that the macrostate average fraction $\mathbb E[n_j/N\mid\mathcal M]$ approaches $p_j^*$. Thus the most numerous distribution becomes representative of the macrostate average; it was not assumed to be the only allowed distribution.
-
-This feasibility qualification matters. The continuous fractions $p_j^*$ need not be approached by integer lists satisfying an exact total for every choice of real allowed values. Nor does a fixed total tolerance guarantee this automatically: arithmetic restrictions can leave only a restricted set of occupation lists, or even make the admitted set empty. The large-$N$ formula describes the exact discrete problem when the allowed integer lists sufficiently sample the continuous constraint surface. If they do not, the discrete maximization from the preceding chapter remains decisive.
-
-For a fixed total tolerance $\epsilon$, write the target average at a given $N$ as $\overline U_N=U_*/N$. An admitted occupation list has an average $\mu=\sum_jp_jU_j$ satisfying $|\mu-\overline U_N|\leq\epsilon/N$. If $\lambda_N$ is the finite multiplier associated with the target average $\overline U_N$, the relative-count identity acquires the additional term $N\lambda_N(\mu-\overline U_N)$:
+The non-negativity of $D$ follows, for example, from $\ln x\leq x-1$: applying this with $x=p_j^*/p_j$ for positive $p_j$ gives
 
 $$
-\ln W(\boldsymbol p)-\ln W(\boldsymbol p_N^*)
+-D
+=\sum_{j:p_j>0}p_j\ln\frac{p_j^*}{p_j}
+\leq
+\sum_{j:p_j>0}(p_j^*-p_j)
+\leq 0.
+$$
+
+Equality requires $\boldsymbol p=\boldsymbol p^*$. Hence every different feasible fraction list has a smaller leading multiplicity.
+
+#### 2. A fixed distance from the maximum gives a fixed positive penalty
+
+Let distance be measured, for definiteness, by the Euclidean norm. Fix any $\delta>0$ and consider the feasible fraction lists satisfying
+
+$$
+\lVert\boldsymbol p-\boldsymbol p^*\rVert\geq\delta.
+$$
+
+The set of normalized non-negative fractions satisfying the exact average constraint is closed and bounded, hence compact. The subset at distance at least $\delta$ is compact as well. The function $D(\boldsymbol p\Vert\boldsymbol p^*)$ is continuous on this set and is zero only at $\boldsymbol p^*$. Since that point is excluded, there is a positive number $c_\delta$ such that
+
+$$
+D(\boldsymbol p\Vert\boldsymbol p^*)\geq c_\delta>0
+$$
+
+for every feasible list in this subset.
+
+This is stronger than saying that each individual list away from the maximum has a smaller count. It says that a fixed-size departure from the maximum has a penalty bounded away from zero, independent of $N$. Its multiplicity is therefore smaller by an exponential factor of order $e^{-Nc_\delta}$, up to the subleading factors in Stirling's approximation.
+
+#### 3. The number of lists cannot overcome the exponential penalty
+
+Each occupation number is an integer between $0$ and $N$. There are at most
+
+$$
+(N+1)^M
+$$
+
+possible occupation lists. This is a polynomial in $N$ because $M$ is fixed.
+
+By the feasibility condition stated above, choose an allowed sequence $\boldsymbol p^{(N)}$ with $\boldsymbol p^{(N)}\to\boldsymbol p^*$. Since all components of $\boldsymbol p^*$ are positive, Stirling's approximation applies to this sequence for sufficiently large $N$, and
+
+$$
+\frac{1}{N}\ln W(\boldsymbol p^{(N)})
+\longrightarrow H(\boldsymbol p^*).
+$$
+
+On the other hand, for lists at distance at least $\delta$, the entropy gap just established gives a leading exponent no larger than $H(\boldsymbol p^*)-c_\delta$. The exact multinomial bound
+
+$$
+W(\boldsymbol n)\leq
+\exp\!\left[NH(\boldsymbol p)\right]
+$$
+
+also holds, including when some occupations vanish. To see this, put $p_j=n_j/N$ in the multinomial expansion of $1=(\sum_jp_j)^N$; its term corresponding to $\boldsymbol n$ is $W(\boldsymbol n)\prod_jp_j^{n_j}\leq1$.
+
+The probability of being at distance at least $\delta$ is therefore bounded by
+
+$$
+\begin{aligned}
+&\Pr\!\left(
+\lVert\boldsymbol n/N-\boldsymbol p^*\rVert\geq\delta
+\mid\mathcal M
+\right)\\
+&\quad\leq
+\frac{(N+1)^M
+\exp\{N[H(\boldsymbol p^*)-c_\delta]\}}
+{W(\boldsymbol n^{(N)})}.
+\end{aligned}
+$$
+
+Because $N^{-1}\ln W(\boldsymbol n^{(N)})\to H(\boldsymbol p^*)$, the right-hand side tends to zero exponentially fast, apart from factors growing polynomially with $N$. More explicitly, for sufficiently large $N$ the denominator is at least $\exp\{N[H(\boldsymbol p^*)-c_\delta/2]\}$, so the bound is at most
+
+$$
+(N+1)^M e^{-Nc_\delta/2}\longrightarrow0.
+$$
+
+We have thus proved concentration in the following precise sense: for every fixed $\delta>0$, the total conditional probability of all allowed fraction lists farther than $\delta$ from $\boldsymbol p^*$ tends to zero.
+
+#### 4. Concentration implies convergence of the macrostate average
+
+Write $\boldsymbol P_N=\boldsymbol n/N$ for the random fraction list obtained by choosing a microstate uniformly from the macrostate and recording its occupation fractions. Each component of $\boldsymbol P_N$ lies between zero and one. For any component $j$ and any $\delta>0$,
+
+$$
+\begin{aligned}
+\left|\mathbb E[P_{N,j}\mid\mathcal M]-p_j^*\right|
+&\leq
+\mathbb E[|P_{N,j}-p_j^*|\mid\mathcal M]\\
+&\leq
+\delta+
+\Pr\!\left(
+\lVert\boldsymbol P_N-\boldsymbol p^*\rVert\geq\delta
+\mid\mathcal M
+\right).
+\end{aligned}
+$$
+
+The second term tends to zero by the concentration result. Taking the limit superior gives a bound of $\delta$; since $\delta$ can be chosen arbitrarily small,
+
+$$
+\boxed{
+\lim_{N\to\infty}
+\mathbb E\!\left[\frac{n_j}{N}\,\middle|\,\mathcal M\right]
+=p_j^*.
+}
+$$
+
+This is the required conclusion. It is a statement about the average over **all** microstates in the macrostate. The other occupation lists have not been discarded; their combined probability becomes negligible when they remain a fixed distance from the maximizing fractions.
+
+#### 5. Local form of the concentration near the maximum
+
+The same result can be seen locally by expanding $H$ about $\boldsymbol p^*$. Write
+
+$$
+p_j=p_j^*+h_j.
+$$
+
+For a change that preserves the two constraints,
+
+$$
+\sum_jh_j=0,
+\qquad
+\sum_jU_jh_j=0.
+$$
+
+The first derivative of $H$ is $-(\ln p_j+1)$. At $\boldsymbol p^*$, the linear change is
+
+$$
+\begin{aligned}
+\sum_j[-(\ln p_j^*+1)]h_j
+&=\sum_j(\lambda U_j+\ln Q-1)h_j\\
+&=0,
+\end{aligned}
+$$
+
+where both constraints on $\boldsymbol h$ have been used. The second derivative is diagonal, with entries $-1/p_j$. Taylor expansion therefore gives
+
+$$
+H(\boldsymbol p^*+\boldsymbol h)
+=
+H(\boldsymbol p^*)
+-rac12\sum_j\frac{h_j^2}{p_j^*}
++O(\lVert\boldsymbol h\rVert^3).
+$$
+
+The quadratic term is strictly negative for every nonzero allowed change $\boldsymbol h$. In the multiplicity, this becomes
+
+$$
+\ln W(\boldsymbol p^*+\boldsymbol h)
+-
+\ln W(\boldsymbol p^*)
 \simeq
--ND(\boldsymbol p\Vert\boldsymbol p_N^*)
-+N\lambda_N(\mu-\overline U_N).
+-rac{N}{2}\sum_j\frac{h_j^2}{p_j^*}.
 $$
 
-Here $\boldsymbol p_N^*$ is the continuous maximizing fraction list at average $\overline U_N$. The magnitude of the additional term is at most $|\lambda_N|\epsilon$, which is of order one when the target averages remain in the interior of the feasible range and $\lambda_N$ stays bounded. It therefore does not change the leading, order-$N$ comparison of logarithmic counts. This explains why a fixed total tolerance has the same leading large-$N$ concentration result as an exact average constraint, provided the admitted integer lists are feasible and sufficiently sample the relevant continuous fractions. If the tolerance itself grows in proportion to $N$, the constraint must instead be treated as an interval of allowed averages, as discussed in Section 8.
+Thus a departure of size $\lVert\boldsymbol h\rVert$ incurs a logarithmic multiplicity penalty of order $N\lVert\boldsymbol h\rVert^2$. The appreciable contributions come from deviations of order $N^{-1/2}$; deviations much larger than this are increasingly suppressed. This local quadratic description is the more detailed version of the fixed-distance concentration argument above. It presumes an interior maximum and non-degenerate constraint directions.
+
+#### 6. What the feasibility condition does, and does not, assume
+
+The proof requires allowed integer occupation lists to approach the continuous maximizing fractions. For an exact total and arbitrary real allowed values, this need not hold automatically: integer equations can impose arithmetic restrictions, and a proposed total may have no solutions for some values of $N$. If no such feasible sequence exists, the continuous maximizer alone does not determine the exact discrete macrostate average. One must instead maximize over the actually admitted integer lists.
+
+For a fixed tolerance $\epsilon$ on the total, write $\mu=\sum_jp_jU_j$ for the average of an admitted list and $\overline U$ for the target average. The relative-entropy identity becomes
+
+$$
+H(\boldsymbol p)-H(\boldsymbol p^*)
+=-D(\boldsymbol p\Vert\boldsymbol p^*)-\lambda(\mu-\overline U).
+$$
+
+Since $|\mu-\overline U|\leq\epsilon/N$, the additional contribution to the logarithmic multiplicity is bounded in magnitude by $|\lambda|\epsilon$. If the target averages remain in the interior so that $\lambda$ stays bounded, this is of order one and does not change the order-$N$ concentration argument. Feasible integer lists must still approach the relevant continuous maximizing fractions. The separate discussion in Section 8 explains how the conclusion changes when the tolerance grows in proportion to $N$.
+
+The result is therefore a mathematical consequence of multinomial counting, Stirling's approximation, strict concavity, and the stated feasibility condition. It does not require any dynamical or physical assumption.
 
 ## 6. Average values and their fluctuations in the large-`N` description
 
