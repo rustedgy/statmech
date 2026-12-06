@@ -21,6 +21,7 @@ This is a developing book of self-contained chapters on the concepts, methods, a
 ### Part II — Classical and Quantum Statistics
 
 - [Equipartition of Energy](equipartition_of_energy.md) — derive the classical quadratic theorem and its generalization to power-law energy terms.
+- [Spatial Distributions of Particles in a Vessel](particles_in_a_vessel_spatial_distributions.md) — compare distinguishable-particle placement, binary-string fluctuations, and equal-weight indistinguishable-particle occupancy counting.
 - [Maxwell–Boltzmann Statistics](maxwell_boltzmann_statistics.md) — derive the classical occupation distribution from state counting and entropy maximization.
 - [Maxwell–Boltzmann Speed Distribution](maxwell_boltzmann_speed_distribution.md) — derive molecular speed distributions and characteristic speeds from the thermal velocity distribution.
 - [Bose–Einstein Statistics](bose_einstein_statistics_derivation.md) — derive the occupation distribution for bosons from state counting and entropy maximization.
